@@ -30,7 +30,7 @@ The presentation slides (`Baranger_slides.pdf`) are submitted separately on DVLC
 1. **Exploration & cleaning**: join trips with pickup (`PU_`) and dropoff (`DO_`) zones; audit of types, missing values and ranges. The 945,748 rows with missing values are exactly the trips with `payment_type = 0` (no payment metadata) and are kept. Out-of-range dates, non-positive or extreme distances/amounts and durations outside 1-180 min are removed → **3,750,872 trips kept (5.1% removed)**.
 2. **Query 1 - Grouping by pickup borough**: Manhattan = 86% of trips (short, ~17.7 USD); Queens = 8.8% of trips but long, expensive airport trips (11.4 miles, ~49.5 USD).
 3. **Query 2 - Frequent pattern mining (Apriori)** on a 100,000-trip sample: *Queens pickup → long trip* (confidence 0.80, lift 5.0), *Queens → long trip paid by card* (lift 5.9); short evening-rush trips inside Manhattan are paid by card in 76% of cases.
-4. **Query 3 - Temporal analysis & forecasting**: strong weekly cycle (low on Sunday/Monday, peak Thursday-Saturday). An additive Holt-Winters model (weekly seasonality) evaluated on March 25-31 reaches **MAPE 5.8%** vs 8.4% for a naive t-7 baseline, then forecasts April 1-7, 2026.
+4. **Query 3 - Temporal analysis & forecasting**: strong weekly cycle (low on Sunday/Monday, peak Thursday-Saturday). An additive Holt-Winters model (weekly seasonality) evaluated on March 25-31 reaches **MAPE 5.3%** vs 8.4% for a naive t-7 baseline, then forecasts April 1-7, 2026.
 5. **Query 4 - Spatial clustering (K-Means, k = 4)** of 232 pickup zones on trip volume, distance, fare and tip (k chosen with elbow + silhouette): Manhattan core, airports, secondary hubs and peripheral zones.
 
 ## How to Run
